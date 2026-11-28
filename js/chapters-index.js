@@ -105,7 +105,7 @@ window.BookIndex = (function () {
       shortTitle: 'Порекло живота и здравље',
       title: 'Тема 5: Порекло живота, Дрво живота и Човек и здравље',
       subtitle: 'Праокеан и строматолити, ендосимбиоза митохондрија и хлоропласта, Дрво живота (LUCA), заразне болести (салмонела, борелија, куга) и правила за антибиотике.',
-      image: 'media/bio-4-2-selection.jpg',
+      image: 'media/bio-5-2-health.jpg',
       hasKontrolni: true,
       kontrolniKey: 'ch5',
       sidebarFormulas: [
