@@ -517,7 +517,7 @@ window.Kontrolni = (function () {
           '<button class="btn btn-primary btn-sm k-check-one" data-idx="' + idx + '">Провери</button>' +
         '</div>' +
         '<div class="feedback-box ' + (ts.checked ? (ts.ok ? 'show good' : 'show bad') : '') + '" id="k-fb-' + idx + '">' +
-          (ts.checked ? (ts.ok ? '<strong>Браво Нађо! 🌟</strong> ' + t.fullSolutionHtml : '<strong>Погледај поступак:</strong> ' + t.fullSolutionHtml + '<br><em>Трик: ' + t.trick + '</em>') : '') +
+          (ts.checked ? (ts.ok ? '<strong>Браво Нађа! 🌟</strong> ' + t.fullSolutionHtml : '<strong>Погледај поступак:</strong> ' + t.fullSolutionHtml + '<br><em>Трик: ' + t.trick + '</em>') : '') +
         '</div>' +
       '</div>';
     }).join('');
@@ -573,7 +573,7 @@ window.Kontrolni = (function () {
       var fb = hostEl.querySelector('#k-fb-' + idx);
       fb.className = 'feedback-box show ' + (allOk ? 'good' : 'bad');
       fb.innerHTML = allOk
-        ? '<strong>Браво Нађо! 🌟 Сва три дела су тачна!</strong><br>' + t.fullSolutionHtml
+        ? '<strong>Браво Нађа! 🌟 Сва три дела су тачна!</strong><br>' + t.fullSolutionHtml
         : '<strong>Провери поступак, избор корака или јединицу:</strong><br>' + t.fullSolutionHtml + '<br><em>Савет: ' + t.trick + '</em>';
       if (celebrate && window.Celebrate) {
         if (allOk) window.Celebrate.celebrateAnswer('Тачан задатак ' + t.num + '! 🌟', '+20 звездица!', true);
@@ -594,7 +594,7 @@ window.Kontrolni = (function () {
       var sumEl = hostEl.querySelector('#k-summary');
       sumEl.innerHTML = '<div class="feedback-box show ' + (grade >= 4 ? 'good' : 'bad') + '" style="margin-top:10px;"><strong>Резултат теста: ' + correct + ' / ' + cfg.tasks.length + ' · Школска оцена: ' + grade + '</strong></div>';
       if (grade >= 4 && window.Celebrate) {
-        window.Celebrate.showVictoryModal('БРАВО НАЂО! Оцена ' + grade + '! 🏆', 'Освојила си ' + correct + ' од ' + cfg.tasks.length + ' задатака на тесту из Биологије!', onBackHome);
+        window.Celebrate.showVictoryModal('БРАВО НАЂА! Оцена ' + grade + '! 🏆', 'Освојила си ' + correct + ' од ' + cfg.tasks.length + ' задатака на тесту из Биологије!', onBackHome);
       }
     });
 

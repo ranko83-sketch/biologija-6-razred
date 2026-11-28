@@ -10,6 +10,7 @@ window.SUBJECT_CONFIG = {
   heroTitle: 'Научи Биологију за 6. разред кроз игру!',
   heroDesc: 'Од светлосног микроскопа и тајни ћелије, преко фотосинтезе и срца, до екосистема, еволуције и здравља — све са живим 60fps симулацијама, мини-играма, генератором задатака и Тестовима 1–5.',
   heroImage: 'media/bio-hero.jpg',
+  heroVideo: 'media/hero-video.mp4',
   heroCaption: 'БИОЛОШКА ЛАБОРАТОРИЈА СА НАЂОМ 🔬',
   formulaDrawerTitle: '🔬 Брзи биолошки подсетник',
   lessonUnitSingular: 'лекција',
