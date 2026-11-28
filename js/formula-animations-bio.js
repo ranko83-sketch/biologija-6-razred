@@ -822,6 +822,161 @@ window.FormulaAnimations = (function () {
     return function () { cancelAnimationFrame(raf); };
   };
 
+  // ==================== 1-0: GRADJA TELA I 7 SISTEMA ORGANA (Klett 1-3) ====================
+  _anims['1-0'] = function (host) {
+    host.innerHTML =
+      '<div class="fa-head"><h3>🎬 Мала фабрика тела: Свих 7 система органа (Клет 1–3)</h3><div class="fa-tabs">' +
+      '<button class="fa-tab active" data-m="sys">🧭 7 система органа</button>' +
+      '<button class="fa-tab" data-m="sym">⚖️ Симетрија тела</button></div></div>' +
+      '<div class="fa-controls">' +
+        '<label>Изабери систем (1–7): <strong id="v-s">1. Покровни</strong><input id="s-idx" type="range" min="1" max="7" value="1" step="1"></label>' +
+      '</div>' +
+      '<div class="fa-canvas-box"><canvas id="fa-canvas"></canvas></div>' +
+      '<div class="fa-formula-hud" id="fa-hud"></div>';
+    var cv = host.querySelector('#fa-canvas'), ctx = setupCanvas(cv, 760, 260), raf;
+    var mode = 'sys', sysIdx = 1;
+    var systems = [
+      { n: '1. Покровни (кожа)', role: 'Штити тело, прима додир и знојењем хлади', col: '#0d9488' },
+      { n: '2. Скелетно-мишићни', role: 'Кости дају ослонац, а мишићи покрећу тело', col: '#d97706' },
+      { n: '3. Систем за варење', role: 'Уситни и свари храну до шећера и витамина', col: '#16a34a' },
+      { n: '4. Систем за дисање', role: 'Уноси кисеоник (O₂) у алвеоле, избацује CO₂', col: '#0284c7' },
+      { n: '5. Циркулаторни (крвоток)', role: 'Срце и крвни судови превозе храну и O₂ свуда', col: '#e11d48' },
+      { n: '6. За излучивање', role: 'Бубрези чисте крв од отпада и вишка соли/воде', col: '#0891b2' },
+      { n: '7. Нервни, чула и жлезде', role: 'Прима дражи и координише рад свих система!', col: '#7c3aed' }
+    ];
+    host.querySelectorAll('.fa-tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        host.querySelectorAll('.fa-tab').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active'); mode = b.dataset.m;
+      });
+    });
+    host.querySelector('#s-idx').addEventListener('input', function (e) { sysIdx = Number(e.target.value); });
+    function draw(now) {
+      var cur = systems[sysIdx - 1];
+      host.querySelector('#v-s').textContent = cur.n;
+      host.querySelector('#fa-hud').innerHTML = mode === 'sys'
+        ? '<span class="fa-chip">' + cur.n + ': ' + cur.role + '</span>'
+        : '<span class="fa-chip">Двобочна симетрија (риба/човек) vs Зракаста симетрија (медуза/морска звезда)</span>';
+      ctx.clearRect(0, 0, 760, 260); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 760, 260);
+      if (mode === 'sys') {
+        var pulse = 1 + 0.04 * Math.sin(now * 0.006);
+        pill(ctx, 40, 28, 680, 52, 16, '#f0fdfa', '#0d9488');
+        txt(ctx, 'Ћелија → Ткиво → Орган → Систем органа → Цео Организам', 380, 54, { bold: true, align: 'center', size: 15, color: '#0f766e' });
+        for (var i = 0; i < 7; i++) {
+          var x = 44 + i * 97, act = (i === sysIdx - 1);
+          pill(ctx, x, 96, 88, 56, 12, act ? cur.col : '#f1f5f9', act ? '#0f172a' : '#cbd5e1');
+          txt(ctx, String(i + 1), x + 44, 114, { bold: true, align: 'center', size: 16, color: act ? '#fff' : '#334155' });
+          txt(ctx, 'Систем', x + 44, 136, { align: 'center', size: 11, color: act ? '#fff' : '#64748b' });
+        }
+        pill(ctx, 80, 174, 600, 62, 18, cur.col);
+        txt(ctx, cur.n.toUpperCase() + '  •  ' + cur.role, 380, 205, { bold: true, align: 'center', size: 14 * Math.min(1.03, pulse), color: '#fff' });
+      } else {
+        pill(ctx, 40, 32, 325, 196, 20, '#f0f9ff', '#0284c7');
+        txt(ctx, 'ДВОБОЧНА СИМЕТРИЈА', 202, 62, { bold: true, align: 'center', size: 15, color: '#0369a1' });
+        ctx.strokeStyle = '#dc2626'; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(202, 82); ctx.lineTo(202, 188); ctx.stroke(); ctx.setLineDash([]);
+        txt(ctx, '🐠 Лева = Десна половина', 202, 204, { bold: true, align: 'center', size: 13 });
+        pill(ctx, 395, 32, 325, 196, 20, '#fffbeb', '#d97706');
+        txt(ctx, 'ЗРАКАСТА СИМЕТРИЈА', 557, 62, { bold: true, align: 'center', size: 15, color: '#b45309' });
+        for (var a = 0; a < 5; a++) {
+          var ang = a * (Math.PI * 2 / 5) + now * 0.0005;
+          arrow(ctx, 557, 134, 557 + Math.cos(ang) * 44, 134 + Math.sin(ang) * 44, '#d97706', 3);
+        }
+        txt(ctx, '🪼 Медуза · Морска звезда', 557, 204, { bold: true, align: 'center', size: 13 });
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    raf = requestAnimationFrame(draw);
+    return function () { cancelAnimationFrame(raf); };
+  };
+
+  // ==================== 4-3: KLASIFIKACIJA I DRVO ZIVOTA (Klett 28-29) ====================
+  _anims['4-3'] = function (host) {
+    host.innerHTML =
+      '<div class="fa-head"><h3>🎬 Систематика Карла Линеа: 7 категорија (Клет 29)</h3><div class="fa-tabs">' +
+      '<button class="fa-tab active" data-t="wolf">🐺 Сиви вук (Canis lupus)</button>' +
+      '<button class="fa-tab" data-t="rose">🌱 Маслачак / Биљка</button></div></div>' +
+      '<div class="fa-controls">' +
+        '<label>Дубина хијерархије (1–7): <strong id="v-tax">7</strong><input id="s-tax" type="range" min="1" max="7" value="7" step="1"></label>' +
+      '</div>' +
+      '<div class="fa-canvas-box"><canvas id="fa-canvas"></canvas></div>' +
+      '<div class="fa-formula-hud" id="fa-hud"></div>';
+    var cv = host.querySelector('#fa-canvas'), ctx = setupCanvas(cv, 760, 260), raf;
+    var depth = 7, sp = 'wolf';
+    var ranks = [
+      { k: '1. Царство', wolf: 'Животиње', rose: 'Биљке', c: '#0d9488' },
+      { k: '2. Тип / Раздео', wolf: 'Хордати', rose: 'Скривеносеменице', c: '#0284c7' },
+      { k: '3. Класа', wolf: 'Сисари', rose: 'Дикотиледоне биљке', c: '#4f46e5' },
+      { k: '4. Ред', wolf: 'Звери', rose: 'Главочике', c: '#7c3aed' },
+      { k: '5. Породица', wolf: 'Пси (Canidae)', rose: 'Главочике', c: '#c026d3' },
+      { k: '6. Род', wolf: 'Canis (пас/вук)', rose: 'Taraxacum', c: '#e11d48' },
+      { k: '7. Врста', wolf: 'Canis lupus', rose: 'Taraxacum officinale', c: '#d97706' }
+    ];
+    host.querySelectorAll('.fa-tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        host.querySelectorAll('.fa-tab').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active'); sp = b.dataset.t;
+      });
+    });
+    host.querySelector('#s-tax').addEventListener('input', function (e) { depth = Number(e.target.value); });
+    function draw() {
+      host.querySelector('#v-tax').textContent = depth + ' / 7';
+      host.querySelector('#fa-hud').innerHTML = '<span class="fa-chip">Од Царства (најшире) ка Врсти (плодно потомство) · Бинарна имена: Род + врста</span>';
+      ctx.clearRect(0, 0, 760, 260); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 760, 260);
+      for (var i = 0; i < depth; i++) {
+        var r = ranks[i], w = 640 - i * 56, x = 380 - w / 2, y = 14 + i * 33;
+        pill(ctx, x, y, w, 28, 8, r.c);
+        txt(ctx, r.k + ':  ' + r[sp], 380, y + 14, { bold: true, align: 'center', size: 12, color: '#fff' });
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    raf = requestAnimationFrame(draw);
+    return function () { cancelAnimationFrame(raf); };
+  };
+
+  // ==================== 5-3: PRVA POMOC & KLIMA (Klett 31-33) ====================
+  _anims['5-3'] = function (host) {
+    host.innerHTML =
+      '<div class="fa-head"><h3>🎬 Стручна прва помоћ & Заштита здравља (Клет 31–33)</h3><div class="fa-tabs">' +
+      '<button class="fa-tab active" data-sc="sun">☀️ Сунчаница</button>' +
+      '<button class="fa-tab" data-sc="tick">🦟 Крпељ</button>' +
+      '<button class="fa-tab" data-sc="alk">🚫 Алкохол (мозак/јетра)</button></div></div>' +
+      '<div class="fa-canvas-box"><canvas id="fa-canvas"></canvas></div>' +
+      '<div class="fa-formula-hud" id="fa-hud"></div>';
+    var cv = host.querySelector('#fa-canvas'), ctx = setupCanvas(cv, 760, 260), raf;
+    var sc = 'sun';
+    host.querySelectorAll('.fa-tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        host.querySelectorAll('.fa-tab').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active'); sc = b.dataset.sc;
+      });
+    });
+    function draw(now) {
+      var data = {
+        sun: { ok: ['1. Одмах преместити у хлад', '2. Скинути сувишну одећу', '3. Хладне облоге + вода (ако је при свести)', '4. По потреби звати ХИТНУ 194'], bad: 'НИКАД на директно сунце између 11 и 16 h!', col: '#d97706', title: 'Сунчаница / Топлотни удар (Клет 31–32)' },
+        tick: { ok: ['1. Не дирати голим прстима', '2. Отићи у Дом здравља ради вађења', '3. Пратити кожу 30 дана (црвени прстен?)', '4. Носити дуге ногавице у трави'], bad: 'ЗАБРАЊЕНО мазање уљем, машћу или алкохолом!', col: '#059669', title: 'Убод крпеља и превенција Борелиозе' },
+        alk: { ok: ['1. Изабрати спорт, друштво и хоби', '2. Вода и воће чувају тело младих', '3. Рећи јасно НЕ алкохолу', '4. Чувати бистре рефлексе и мозак'], bad: 'ОПАСНО: етанол оштећује мозак и изазива цирозу јетре!', col: '#e11d48', title: 'Штетност алкохолизма (Клет 33)' }
+      }[sc];
+      host.querySelector('#fa-hud').innerHTML = '<span class="fa-chip">' + data.title + ' · Хитна помоћ Србија: 194</span>';
+      ctx.clearRect(0, 0, 760, 260); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 760, 260);
+      pill(ctx, 36, 22, 688, 44, 14, data.col);
+      txt(ctx, data.title, 380, 44, { bold: true, align: 'center', size: 15, color: '#fff' });
+      for (var i = 0; i < data.ok.length; i++) {
+        var pulse = 4 * Math.sin(now * 0.004 + i);
+        pill(ctx, 48, 82 + i * 32, 410 + pulse, 26, 8, '#ecfdf5', '#10b981');
+        txt(ctx, '✓ ' + data.ok[i], 62, 95 + i * 32, { bold: true, size: 12, color: '#065f46' });
+      }
+      pill(ctx, 480, 90, 240, 120, 18, '#fff1f2', '#e11d48');
+      txt(ctx, '⚠️ ПАЗИ НА ЗАМКУ!', 600, 122, { bold: true, align: 'center', size: 13, color: '#9f1239' });
+      txt(ctx, data.bad.slice(0, 30), 600, 152, { bold: true, align: 'center', size: 11, color: '#9f1239' });
+      txt(ctx, data.bad.slice(30), 600, 174, { bold: true, align: 'center', size: 11, color: '#9f1239' });
+      pill(ctx, 48, 218, 668, 28, 10, '#f0f9ff', '#0284c7');
+      txt(ctx, '📞 БРОЈЕВИ ЗА ХИТНЕ СЛУЧАЈЕВЕ:   192 Полиција   ·   193 Ватрогасци   ·   194 Хитна помоћ', 380, 232, { bold: true, align: 'center', size: 12, color: '#0369a1' });
+      raf = requestAnimationFrame(draw);
+    }
+    raf = requestAnimationFrame(draw);
+    return function () { cancelAnimationFrame(raf); };
+  };
+
   return {
     registerAnimations: function (m) { Object.assign(_anims, m); },
     mountFormulaAnimation: function (host, key) {

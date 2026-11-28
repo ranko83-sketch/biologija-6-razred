@@ -295,6 +295,8 @@
 
       <section class="chapters-grid" id="chapters-grid"></section>
 
+      <section class="klett-roadmap-banner" id="klett-roadmap-host"></section>
+
       <section class="kontrolni-banner" style="margin-top:26px;">
         <img src="${CFG.bannerImage || CFG.heroImage || featCh.image}" alt="Тест знања" />
         <div>
@@ -368,6 +370,51 @@
       });
       grid.appendChild(card);
     });
+
+    const klHost = root.querySelector('#klett-roadmap-host');
+    if (klHost && global.KLETT_BIO_DATA && global.KLETT_BIO_DATA.themes) {
+      let activeThIdx = 0;
+      function renderKlettMap() {
+        const themes = global.KLETT_BIO_DATA.themes;
+        const th = themes[activeThIdx];
+        klHost.innerHTML = `
+          <div class="klett-rm-head">
+            <div>
+              <span class="klett-code-pill">📘 Званичан распоред · ${global.KLETT_BIO_DATA.publisher}</span>
+              <h3>🗺️ Свих 33 лекције уџбеника Клет (Тема ${th.roman}: ${th.title})</h3>
+              <p>${global.KLETT_BIO_DATA.authors} · ${th.pages} · ${th.vezbe}</p>
+            </div>
+            <div class="klett-tabs">
+              ${themes.map((t, i) => `<button type="button" class="step-tab ${i === activeThIdx ? 'active' : ''}" data-kl-th="${i}">Тема ${t.roman}</button>`).join('')}
+            </div>
+          </div>
+          <div class="klett-lesson-grid">
+            ${th.lessons.map((kl) => {
+              const target = BookIndex.getLesson(kl.targetId);
+              const done = target && (progress.stars[target.id] || 0) > 0;
+              return `
+                <button type="button" class="klett-lesson-row ${done ? 'done' : ''}" data-kl-lid="${kl.targetId}">
+                  <span class="klett-lnum">${kl.n}.</span>
+                  <span class="klett-lmain">
+                    <strong>${kl.t}</strong>
+                    <small>стр. ${kl.p} · Интерактивни модул ${target ? `${target.chapterNum}.${target.partNum}` : ''}</small>
+                  </span>
+                  <span class="klett-go">${done ? '✓ ' : ''}Отвори →</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        klHost.querySelectorAll('[data-kl-th]').forEach((b) => {
+          b.addEventListener('click', () => { activeThIdx = Number(b.dataset.klTh); renderKlettMap(); });
+        });
+        klHost.querySelectorAll('[data-kl-lid]').forEach((b) => {
+          b.addEventListener('click', () => openLesson(b.dataset.klLid));
+        });
+        Translit.applyToNode(klHost);
+      }
+      renderKlettMap();
+    }
 
     Translit.applyToNode(root);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -451,6 +498,7 @@
           <h3>${lesson.shortTitle}</h3>
           <p>${lesson.subtitle}</p>
           <div class="lesson-card-tags">
+            ${lesson.klettCode ? `<span class="tag-chip klett-code-pill">📘 ${lesson.klettCode}</span>` : ''}
             ${(global.RichContent && global.RichContent[lesson.id] && global.RichContent[lesson.id].livingVideo) ? '<span class="tag-chip living-chip">🎬 Оживљена слика</span>' : ''}
             <span class="tag-chip game">${lesson.gameTag}</span>
             <span class="tag-chip quiz">🎯 ${lesson.quiz.length}+ задатака</span>
@@ -503,7 +551,7 @@
       <!-- Lesson Hero -->
       <section class="lesson-hero" id="sec-learn">
         <div>
-          <span class="hero-tag">${ch.icon} Област ${ch.num}: ${ch.shortTitle} · Део ${lesson.partNum} од ${lesson.totalInChapter}</span>
+          <span class="hero-tag">${ch.icon} Тема ${ch.num}: ${ch.shortTitle} · Модул ${lesson.partNum} од ${lesson.totalInChapter}${lesson.klettCode ? ` · 📘 ${lesson.klettCode}` : ''}</span>
           <h1>${lesson.title}</h1>
           <p class="lead">${lesson.subtitle}</p>
           <div class="lesson-card-tags">
